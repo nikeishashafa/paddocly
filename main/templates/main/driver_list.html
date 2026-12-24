@@ -1,0 +1,59 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Manage Drivers | Paddocly{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+    <h1 class="mb-4">MANAGE DRIVERS</h1>
+
+    <a href="{% url 'driver_create' %}" class="btn btn-danger mb-4">
+        ADD NEW DRIVER
+    </a>
+
+    <div class="table-responsive">
+        <table class="table table-dark table-striped">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Number</th>
+                    <th>Team</th>
+                    <th>Nationality</th>
+                    <th>Championships</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for driver in drivers %}
+                <tr>
+                    <td>{{ driver.name }}</td>
+                    <td>{{ driver.number }}</td>
+                    <td>{{ driver.team }}</td>
+                    <td>{{ driver.nationality }}</td>
+                    <td>{{ driver.world_championships }}</td>
+                    <td>
+                        <a href="{% url 'driver_update' driver.pk %}"
+                           class="btn btn-warning btn-sm">EDIT</a>
+
+                        <a href="{% url 'driver_delete' driver.pk %}"
+                           class="btn btn-danger btn-sm">DELETE</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">
+                        No driver data available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="{% url 'home' %}" class="btn btn-outline-light mt-3">
+        BACK TO HOME
+    </a>
+</section>
+
+{% endblock %}

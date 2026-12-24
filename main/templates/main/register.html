@@ -1,0 +1,65 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Register | Paddocly{% endblock %}
+
+{% block content %}
+
+    <section class="auth-section">
+        <div class="auth-card">
+
+            <a href="/" class="auth-logo">
+    <img src="{% static 'main/images/logo-paddocly.png' %}"
+         alt="Paddocly Logo"
+         class="paddocly-logo">
+</a>
+
+            <p class="auth-label">JOIN THE PADDOCLY COMMUNITY</p>
+
+            <h1>CREATE ACCOUNT</h1>
+
+            <p class="auth-description">
+                Create your account and explore the world of Formula 1.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label>USERNAME</label>
+                    <input type="text" name="username" class="form-control"
+                        placeholder="Enter your username" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>EMAIL ADDRESS</label>
+                    <input type="email" name="email" class="form-control"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>PASSWORD</label>
+                    <input type="password" name="password1" class="form-control"
+                        placeholder="Create a password" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>CONFIRM PASSWORD</label>
+                    <input type="password" name="password2" class="form-control"
+                        placeholder="Confirm your password" required>
+                </div>
+
+                <button type="submit" class="btn-auth">
+                    CREATE ACCOUNT
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign In</a>
+            </p>
+
+        </div>
+    </section>
+
+{% endblock %}

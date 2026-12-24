@@ -1,0 +1,70 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Quiz History | Paddocly{% endblock %}
+
+{% block content %}
+
+    <nav class="navbar navbar-expand-lg navbar-dark paddocly-navbar">
+    <div class="container">
+
+        <a class="navbar-brand brand-logo" href="/">
+            <img src="{% static 'main/images/logo-paddocly.png' %}"
+                 alt="Paddocly Logo"
+                 class="paddocly-logo">
+        </a>
+
+        <div class="ms-auto d-flex align-items-center gap-3">
+            <a class="nav-link" href="{% url 'dashboard' %}">DASHBOARD</a>
+            <a href="{% url 'logout' %}" class="btn-register">LOG OUT</a>
+        </div>
+
+    </div>
+</nav>
+
+    <section class="page-header dashboard-header">
+        <p>PADDOCLY MEMBER AREA</p>
+        <h1>QUIZ <span>HISTORY</span></h1>
+        <p>Track your Formula 1 quiz performance.</p>
+    </section>
+
+    <section class="container py-5">
+        <div class="standings-table-wrapper">
+            <table class="standings-table">
+                <thead>
+                    <tr>
+                        <th>NO.</th>
+                        <th>DATE</th>
+                        <th>SCORE</th>
+                        <th>QUESTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ result.created_at|date:"d M Y, H:i" }}</td>
+                        <td>{{ result.score }}/100</td>
+                        <td>{{ result.total_questions }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">You haven't played the quiz yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'quiz' %}" class="btn-quiz">
+                PLAY QUIZ AGAIN
+            </a>
+            <a href="{% url 'home' %}" class="btn-quiz">
+                BACK TO HOME
+            </a>
+        </div>
+    </section>
+
+{% endblock %}

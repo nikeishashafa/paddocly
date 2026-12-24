@@ -1,0 +1,59 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Login | Paddocly{% endblock %}
+
+{% block content %}
+
+    <section class="auth-section">
+        <div class="auth-card">
+
+            <a href="/" class="auth-logo">
+    <img src="{% static 'main/images/logo-paddocly.png' %}"
+         alt="Paddocly Logo"
+         class="paddocly-logo">
+            </a>
+
+            <p class="auth-label">WELCOME BACK, RACER</p>
+
+            <h1>SIGN IN</h1>
+
+            <p class="auth-description">
+                Login to your account and continue exploring Formula 1.
+            </p>
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} text-center" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label>USERNAME</label>
+                    <input type="text" name="username" class="form-control"
+                        placeholder="Enter your username" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>PASSWORD</label>
+                    <input type="password" name="password" class="form-control"
+                        placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn-auth">
+                    SIGN IN
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="{% url 'register' %}">Create Account</a>
+            </p>
+
+        </div>
+    </section>
+
+{% endblock %}

@@ -1,0 +1,537 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Races | Paddocly{% endblock %}
+
+{% block content %}
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg paddocly-navbar">
+        <div class="container">
+            <a class="navbar-brand brand-logo" href="/">
+    <img src="{% static 'main/images/logo-paddocly.png' %}"
+         alt="Paddocly Logo"
+         class="paddocly-logo">
+</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'drivers' %}">DRIVERS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'teams' %}">TEAMS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'races' %}">RACES</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'standings' %}">STANDINGS</a></li>
+                    {% if user.is_authenticated %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'dashboard' %}">DASHBOARD</a>
+    </li>
+
+    <li class="nav-item ms-lg-2">
+        <a href="{% url 'logout' %}" class="btn-register">LOG OUT</a>
+    </li>
+{% else %}
+    <li class="nav-item ms-lg-3">
+        <a href="{% url 'login' %}" class="btn-register">SIGN IN</a>
+    </li>
+{% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <span>THE RACE CALENDAR</span>
+            <h1>FORMULA 1 <span>RACES</span></h1>
+            <p>Explore the race calendar and discover every Grand Prix.</p>
+        </div>
+    </section>
+
+    
+<!-- RACE CONTENT -->
+<section class="container py-5">
+
+    <div class="section-heading">
+        <span>2026 SEASON</span>
+        <h2>GRAND PRIX <span>CALENDAR</span></h2>
+        <p>Explore the circuits and destinations of Formula 1.</p>
+    </div>
+
+    
+<div class="race-calendar-grid">
+
+    <!-- AUSTRALIAN GRAND PRIX -->
+    <div class="race-profile-card">
+        <div class="race-profile-top">
+            <span>ROUND 01</span>
+            <span>2026 SEASON</span>
+        </div>
+
+        <div class="race-profile-content">
+            <p class="race-country">AUSTRALIA</p>
+            <h3>AUSTRALIAN<br>GRAND PRIX</h3>
+            <p class="race-circuit">Albert Park Circuit</p>
+
+            <div class="race-profile-date">
+                <span>06 — 08</span>
+                <strong>MAR</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHINESE GRAND PRIX -->
+    <div class="race-profile-card">
+        <div class="race-profile-top">
+            <span>ROUND 02</span>
+            <span>2026 SEASON</span>
+        </div>
+
+        <div class="race-profile-content">
+            <p class="race-country">CHINA</p>
+            <h3>CHINESE<br>GRAND PRIX</h3>
+            <p class="race-circuit">Shanghai International Circuit</p>
+
+            <div class="race-profile-date">
+                <span>13 — 15</span>
+                <strong>MAR</strong>
+            </div>
+        </div>
+    </div>
+
+<!-- JAPANESE GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 03</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">JAPAN</p>
+        <h3>JAPANESE<br>GRAND PRIX</h3>
+        <p class="race-circuit">Suzuka International Racing Course</p>
+
+        <div class="race-profile-date">
+            <span>27 — 29</span>
+            <strong>MAR</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- MIAMI GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 04</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">UNITED STATES</p>
+        <h3>MIAMI<br>GRAND PRIX</h3>
+        <p class="race-circuit">Miami International Autodrome</p>
+
+        <div class="race-profile-date">
+            <span>01 — 03</span>
+            <strong>MAY</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- CANADIAN GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 05</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">CANADA</p>
+        <h3>CANADIAN<br>GRAND PRIX</h3>
+        <p class="race-circuit">Circuit Gilles-Villeneuve</p>
+
+        <div class="race-profile-date">
+            <span>22 — 24</span>
+            <strong>MAY</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- MONACO GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 06</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">MONACO</p>
+        <h3>MONACO<br>GRAND PRIX</h3>
+        <p class="race-circuit">Circuit de Monaco</p>
+
+        <div class="race-profile-date">
+            <span>05 — 07</span>
+            <strong>JUN</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- BARCELONA-CATALUNYA GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 07</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">SPAIN</p>
+        <h3>BARCELONA-CATALUNYA<br>GRAND PRIX</h3>
+        <p class="race-circuit">Circuit de Barcelona-Catalunya</p>
+
+        <div class="race-profile-date">
+            <span>12 — 14</span>
+            <strong>JUN</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- AUSTRIAN GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 08</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">AUSTRIA</p>
+        <h3>AUSTRIAN<br>GRAND PRIX</h3>
+        <p class="race-circuit">Red Bull Ring</p>
+
+        <div class="race-profile-date">
+            <span>26 — 28</span>
+            <strong>JUN</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- BRITISH GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 09</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">UNITED KINGDOM</p>
+        <h3>BRITISH<br>GRAND PRIX</h3>
+        <p class="race-circuit">Silverstone Circuit</p>
+
+        <div class="race-profile-date">
+            <span>03 — 05</span>
+            <strong>JUL</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- BELGIAN GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 10</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">BELGIUM</p>
+        <h3>BELGIAN<br>GRAND PRIX</h3>
+        <p class="race-circuit">Circuit de Spa-Francorchamps</p>
+
+        <div class="race-profile-date">
+            <span>17 — 19</span>
+            <strong>JUL</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- HUNGARIAN GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 11</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">HUNGARY</p>
+        <h3>HUNGARIAN<br>GRAND PRIX</h3>
+        <p class="race-circuit">Hungaroring</p>
+
+        <div class="race-profile-date">
+            <span>24 — 26</span>
+            <strong>JUL</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- DUTCH GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 12</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">NETHERLANDS</p>
+        <h3>DUTCH<br>GRAND PRIX</h3>
+        <p class="race-circuit">Circuit Zandvoort</p>
+
+        <div class="race-profile-date">
+            <span>21 — 23</span>
+            <strong>AUG</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- ITALIAN GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 13</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">ITALY</p>
+        <h3>ITALIAN<br>GRAND PRIX</h3>
+        <p class="race-circuit">Autodromo Nazionale Monza</p>
+
+        <div class="race-profile-date">
+            <span>04 — 06</span>
+            <strong>SEP</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- SPANISH GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 14</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">SPAIN</p>
+        <h3>SPANISH<br>GRAND PRIX</h3>
+        <p class="race-circuit">Madring</p>
+
+        <div class="race-profile-date">
+            <span>11 — 13</span>
+            <strong>SEP</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- AZERBAIJAN GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 15</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">AZERBAIJAN</p>
+        <h3>AZERBAIJAN<br>GRAND PRIX</h3>
+        <p class="race-circuit">Baku City Circuit</p>
+
+        <div class="race-profile-date">
+            <span>24 — 26</span>
+            <strong>SEP</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- BAHRAIN GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 16</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">MALAYSIA</p>
+        <h3>BAHRAIN<br>GRAND PRIX</h3>
+        <p class="race-circuit">Sepang International Circuit</p>
+
+        <div class="race-profile-date">
+            <span>02 — 04</span>
+            <strong>OCT</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- SINGAPORE GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 17</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">SINGAPORE</p>
+        <h3>SINGAPORE<br>GRAND PRIX</h3>
+        <p class="race-circuit">Marina Bay Street Circuit</p>
+
+        <div class="race-profile-date">
+            <span>09 — 11</span>
+            <strong>OCT</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- UNITED STATES GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 18</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">UNITED STATES</p>
+        <h3>UNITED STATES<br>GRAND PRIX</h3>
+        <p class="race-circuit">Circuit of The Americas</p>
+
+        <div class="race-profile-date">
+            <span>23 — 25</span>
+            <strong>OCT</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- MEXICO CITY GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 19</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">MEXICO</p>
+        <h3>MEXICO CITY<br>GRAND PRIX</h3>
+        <p class="race-circuit">Autódromo Hermanos Rodríguez</p>
+
+        <div class="race-profile-date">
+            <span>30 — 01</span>
+            <strong>OCT/NOV</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- SAO PAULO GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 20</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">BRAZIL</p>
+        <h3>SÃO PAULO<br>GRAND PRIX</h3>
+        <p class="race-circuit">Autódromo José Carlos Pace (Interlagos)</p>
+
+        <div class="race-profile-date">
+            <span>06 — 08</span>
+            <strong>NOV</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- LAS VEGAS GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 21</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">UNITED STATES</p>
+        <h3>LAS VEGAS<br>GRAND PRIX</h3>
+        <p class="race-circuit">Las Vegas Strip Circuit</p>
+
+        <div class="race-profile-date">
+            <span>19 — 21</span>
+            <strong>NOV</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- QATAR GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 22</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">QATAR</p>
+        <h3>QATAR<br>GRAND PRIX</h3>
+        <p class="race-circuit">Lusail International Circuit</p>
+
+        <div class="race-profile-date">
+            <span>27 — 29</span>
+            <strong>NOV</strong>
+        </div>
+    </div>
+</div>
+
+
+<!-- ABU DHABI GRAND PRIX -->
+<div class="race-profile-card">
+    <div class="race-profile-top">
+        <span>ROUND 23</span>
+        <span>2026 SEASON</span>
+    </div>
+
+    <div class="race-profile-content">
+        <p class="race-country">UNITED ARAB EMIRATES</p>
+        <h3>ABU DHABI<br>GRAND PRIX</h3>
+        <p class="race-circuit">Yas Marina Circuit</p>
+
+        <div class="race-profile-date">
+            <span>04 — 06</span>
+            <strong>DEC</strong>
+        </div>
+    </div>
+</div>
+
+</div>
+</section>
+
+    <!-- FOOTER -->
+    <footer class="paddocly-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 PADDOCLY. ALL RIGHTS RESERVED.</p>
+            </div>
+        </div>
+    </footer>
+
+{% endblock %}

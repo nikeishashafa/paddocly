@@ -1,0 +1,31 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Delete Driver | Paddocly{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+    <div class="card bg-dark text-white p-4">
+        <h1 class="mb-3">DELETE DRIVER</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ driver.name }}</strong>?
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger">
+                YES, DELETE
+            </button>
+
+            <a href="{% url 'driver_list' %}" class="btn btn-outline-light">
+                CANCEL
+            </a>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

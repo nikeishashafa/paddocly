@@ -1,0 +1,182 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Teams | Paddocly{% endblock %}
+
+{% block content %}
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark paddocly-navbar">
+        <div class="container">
+
+            <a class="navbar-brand brand-logo" href="/">
+    <img src="{% static 'main/images/logo-paddocly.png' %}"
+         alt="Paddocly Logo"
+         class="paddocly-logo">
+</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item">
+    <a class="nav-link" href="/">HOME</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'drivers' %}">DRIVERS</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link active" href="{% url 'teams' %}">TEAMS</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'races' %}">RACES</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'standings' %}">STANDINGS</a>
+</li>
+                  {% if user.is_authenticated %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'dashboard' %}">DASHBOARD</a>
+    </li>
+
+    <li class="nav-item ms-lg-2">
+        <a href="{% url 'logout' %}" class="btn-register">LOG OUT</a>
+    </li>
+{% else %}
+    <li class="nav-item ms-lg-3">
+        <a href="{% url 'login' %}" class="btn-register">SIGN IN</a>
+    </li>
+{% endif %}  
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <span>MEET THE CONSTRUCTORS</span>
+            <h1>FORMULA 1 <strong>TEAMS</strong></h1>
+            <p>
+                Explore the teams, their identity,
+                and the engineering behind Formula 1.
+            </p>
+        </div>
+    </section>
+
+    <!-- TEAMS CONTENT -->
+    <section class="teams-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>THE CONSTRUCTORS</span>
+                <h2>TEAM <strong>PROFILES</strong></h2>
+                <p>Discover the teams competing in Formula 1.</p>
+            </div>
+
+            <div class="row g-4">
+
+                
+<!-- MCLAREN -->
+<div class="col-md-6 col-lg-4">
+    <div class="team-profile-card">
+        <div class="team-profile-color mclaren-color"></div>
+        <div class="team-profile-content">
+            <span>UNITED KINGDOM</span>
+            <h3>MCLAREN</h3>
+            <p>Formula 1 Constructor</p>
+            <div class="team-profile-number">01</div>
+        </div>
+    </div>
+</div>
+
+<!-- FERRARI -->
+<div class="col-md-6 col-lg-4">
+    <div class="team-profile-card">
+        <div class="team-profile-color ferrari-color"></div>
+        <div class="team-profile-content">
+            <span>ITALY</span>
+            <h3>SCUDERIA FERRARI</h3>
+            <p>Formula 1 Constructor</p>
+            <div class="team-profile-number">02</div>
+        </div>
+    </div>
+</div>
+
+<!-- RED BULL -->
+<div class="col-md-6 col-lg-4">
+    <div class="team-profile-card">
+        <div class="team-profile-color redbull-color"></div>
+        <div class="team-profile-content">
+            <span>AUSTRIA</span>
+            <h3>RED BULL RACING</h3>
+            <p>Formula 1 Constructor</p>
+            <div class="team-profile-number">03</div>
+        </div>
+    </div>
+</div>
+
+<!-- MERCEDES -->
+<div class="col-md-6 col-lg-4">
+    <div class="team-profile-card">
+        <div class="team-profile-color mercedes-color"></div>
+        <div class="team-profile-content">
+            <span>GERMANY</span>
+            <h3>MERCEDES-AMG</h3>
+            <p>Formula 1 Constructor</p>
+            <div class="team-profile-number">04</div>
+        </div>
+    </div>
+</div>
+
+<!-- ASTON MARTIN -->
+<div class="col-md-6 col-lg-4">
+    <div class="team-profile-card">
+        <div class="team-profile-color aston-color"></div>
+        <div class="team-profile-content">
+            <span>UNITED KINGDOM</span>
+            <h3>ASTON MARTIN</h3>
+            <p>Formula 1 Constructor</p>
+            <div class="team-profile-number">05</div>
+        </div>
+    </div>
+</div>
+
+<!-- WILLIAMS -->
+<div class="col-md-6 col-lg-4">
+    <div class="team-profile-card">
+        <div class="team-profile-color williams-color"></div>
+        <div class="team-profile-content">
+            <span>UNITED KINGDOM</span>
+            <h3>WILLIAMS RACING</h3>
+            <p>Formula 1 Constructor</p>
+            <div class="team-profile-number">06</div>
+        </div>
+    </div>
+</div>
+
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="paddocly-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 PADDOCLY. ALL RIGHTS RESERVED.</p>
+                <span>BUILT FOR FORMULA 1 FANS.</span>
+            </div>
+        </div>
+    </footer>
+
+{% endblock %}

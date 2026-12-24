@@ -1,0 +1,129 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Drivers | Paddocly{% endblock %}
+
+{% block content %}
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark paddocly-navbar">
+        <div class="container">
+
+            <a class="navbar-brand brand-logo" href="/">
+    <img src="{% static 'main/images/logo-paddocly.png' %}"
+         alt="Paddocly Logo"
+         class="paddocly-logo">
+</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">HOME</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/drivers/">DRIVERS</a>
+                    </li>
+
+                  <li class="nav-item">
+    <a class="nav-link" href="{% url 'teams' %}">TEAMS</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'races' %}">RACES</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'standings' %}">STANDINGS</a>
+</li>  
+
+                    {% if user.is_authenticated %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'dashboard' %}">DASHBOARD</a>
+    </li>
+
+    <li class="nav-item ms-lg-2">
+        <a href="{% url 'logout' %}" class="btn-register">LOG OUT</a>
+    </li>
+{% else %}
+    <li class="nav-item ms-lg-3">
+        <a href="{% url 'login' %}" class="btn-register">SIGN IN</a>
+    </li>
+{% endif %}
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DRIVERS HEADER -->
+    <section class="page-header">
+        <div class="container">
+
+            <span>MEET THE GRID</span>
+
+            <h1>FORMULA 1 <strong>DRIVERS</strong></h1>
+
+            <p>
+                Discover the drivers, their teams,
+                and the stories behind the speed.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- DRIVERS CONTENT -->
+    <section class="drivers-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>THE GRID</span>
+                <h2>DRIVER <strong>PROFILES</strong></h2>
+            </div>
+
+            <div class="row g-4">
+
+                
+{% for driver in drivers %}
+<div class="col-md-6 col-lg-4">
+    <div class="profile-card">
+        {% if driver.image %}
+        <img src="{% static driver.image %}" alt="{{ driver.name }}">
+        {% endif %}
+
+        <div class="profile-card-content">
+            <span>{{ driver.team|upper }}</span>
+            <div class="profile-number">{{ driver.number|stringformat:"02d" }}</div>
+            <h3>{{ driver.name|upper }}</h3>
+            <p>Nationality: {{ driver.nationality }}</p>
+            <p>World Championships: {{ driver.world_championships }}</p>
+        </div>
+    </div>
+</div>
+{% empty %}
+<p class="text-center">No driver data available.</p>
+{% endfor %}
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="paddocly-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 PADDOCLY. ALL RIGHTS RESERVED.</p>
+                <span>BUILT FOR FORMULA 1 FANS.</span>
+            </div>
+        </div>
+    </footer>
+
+{% endblock %}

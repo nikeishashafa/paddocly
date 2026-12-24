@@ -1,0 +1,368 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Paddocly | F1 Information Hub{% endblock %}
+
+{% block content %}
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark paddocly-navbar">
+        <div class="container">
+
+            <a class="navbar-brand brand-logo" href="/">
+    <img src="{% static 'main/images/logo-paddocly.png' %}"
+         alt="Paddocly Logo"
+         class="paddocly-logo">
+</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">HOME</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'drivers' %}">DRIVERS</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'teams' %}">TEAMS</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'races' %}">RACES</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'standings' %}">STANDINGS</a>
+                    </li>
+
+                    {% if user.is_authenticated %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'dashboard' %}">DASHBOARD</a>
+    </li>
+
+    <li class="nav-item ms-lg-2">
+        <a href="{% url 'logout' %}" class="btn-register">LOG OUT</a>
+    </li>
+{% else %}
+    <li class="nav-item ms-lg-3">
+        <a href="{% url 'login' %}" class="btn-register">SIGN IN</a>
+    </li>
+{% endif %}
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="container hero-content">
+
+            <span class="hero-label">
+                THE WORLD OF FORMULA 1
+            </span>
+
+            <h1>
+                FEEL THE SPEED.<br>
+                <span>KNOW THE RACE.</span>
+            </h1>
+
+            <p>
+                Your ultimate destination for Formula 1 information.
+                Discover drivers, teams, race schedules, and standings
+                all in one place.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#drivers" class="btn btn-hero">
+                    EXPLORE F1
+                </a>
+                <a href="#races" class="btn btn-outline-hero">
+                    VIEW RACES
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- UPCOMING RACE SECTION -->
+    <section class="upcoming-section" id="races">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>RACE WEEKEND</span>
+                <h2>UPCOMING <strong>RACE</strong></h2>
+            </div>
+
+            <div class="race-card">
+                <div class="race-info">
+                    <span class="race-tag">NEXT GRAND PRIX</span>
+                    <h3>AUSTRALIAN GRAND PRIX</h3>
+                    <p>Albert Park Grand Prix Circuit</p>
+                    <p>Melbourne, Australia</p>
+                </div>
+
+                <div class="race-date">
+                    <span>2027 SEASON</span>
+                    <h3>COMING SOON</h3>
+                    <p>Race Calendar</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FEATURED DRIVERS SECTION -->
+    <section class="drivers-section" id="drivers">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>MEET THE GRID</span>
+                <h2>FEATURED <strong>DRIVERS</strong></h2>
+                <p>Get to know the stars behind the wheel.</p>
+            </div>
+
+           
+<div class="row g-4">
+
+    <!-- MAX VERSTAPPEN -->
+    <div class="col-md-6 col-lg-4">
+        <div class="driver-card">
+            <img src="{% static 'main/images/max-verstappen.png' %}"
+                 alt="Max Verstappen"
+                 class="driver-photo">
+
+            <div class="driver-number">03</div>
+
+            <div class="driver-info">
+                <span>RED BULL RACING</span>
+                <h3>MAX VERSTAPPEN</h3>
+                <p>Netherlands</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHARLES LECLERC -->
+    <div class="col-md-6 col-lg-4">
+        <div class="driver-card">
+            <img src="{% static 'main/images/charles-leclerc.png' %}"
+                 alt="Charles Leclerc"
+                 class="driver-photo">
+
+            <div class="driver-number">16</div>
+
+            <div class="driver-info">
+                <span>SCUDERIA FERRARI</span>
+                <h3>CHARLES LECLERC</h3>
+                <p>Monaco</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEWIS HAMILTON -->
+    <div class="col-md-6 col-lg-4">
+        <div class="driver-card">
+            <img src="{% static 'main/images/lewis-hamilton.png' %}"
+                 alt="Lewis Hamilton"
+                 class="driver-photo">
+
+            <div class="driver-number">44</div>
+
+            <div class="driver-info">
+                <span>SCUDERIA FERRARI</span>
+                <h3>LEWIS HAMILTON</h3>
+                <p>United Kingdom</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+        </div>
+    </section>
+
+
+    <!-- FEATURED TEAMS SECTION -->
+    <section class="teams-section" id="teams">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>THE CONSTRUCTORS</span>
+                <h2>FEATURED <strong>TEAMS</strong></h2>
+                <p>Meet the teams competing at the highest level.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="team-card">
+                        <div class="team-color ferrari"></div>
+                        <h3>SCUDERIA FERRARI</h3>
+                        <p>ITALY</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="team-card">
+                        <div class="team-color redbull"></div>
+                        <h3>RED BULL RACING</h3>
+                        <p>AUSTRIA</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="team-card">
+                        <div class="team-color mercedes"></div>
+                        <h3>MERCEDES-AMG</h3>
+                        <p>GERMANY</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LATEST NEWS SECTION -->
+    <section class="news-section" id="news">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>THE LATEST UPDATES</span>
+                <h2>F1 <strong>NEWS</strong></h2>
+                <p>Stay updated with the latest from the world of Formula 1.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card">
+                        <div class="news-image news-image-one"></div>
+                        <div class="news-content">
+                            <span>RACE UPDATES</span>
+                            <h3>Everything You Need to Know About F1</h3>
+                            <p>Discover the excitement, technology, and competition behind Formula 1.</p>
+                            <a href="#">READ MORE →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card">
+                        <div class="news-image news-image-two"></div>
+                        <div class="news-content">
+                            <span>DRIVER SPOTLIGHT</span>
+                            <h3>The Drivers Behind the Speed</h3>
+                            <p>Get to know the talented drivers competing on the grid.</p>
+                            <a href="#">READ MORE →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="news-card">
+                        <div class="news-image news-image-three"></div>
+                        <div class="news-content">
+                            <span>F1 TECHNOLOGY</span>
+                            <h3>The Technology of Modern F1 Cars</h3>
+                            <p>Explore the engineering that makes Formula 1 extraordinary.</p>
+                            <a href="#">READ MORE →</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- F1 QUIZ SECTION -->
+    <section class="quiz-section" id="quiz">
+        <div class="container">
+
+            <div class="quiz-content">
+                <span>TEST YOUR F1 KNOWLEDGE</span>
+
+                <h2>
+                    HOW MUCH DO YOU<br>
+                    <strong>KNOW ABOUT F1?</strong>
+                </h2>
+
+                <p>
+                    Think you're a true Formula 1 fan?
+                    Challenge yourself with our F1 quiz and
+                    prove your knowledge about the world of racing.
+                </p>
+
+                <a href="{% url 'quiz' %}" class="btn-quiz">PLAY THE QUIZ</a>
+                    
+                </a>
+            </div>
+
+            <div class="quiz-decoration">
+                <span>F1</span>
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+    <!-- FOOTER -->
+    <footer class="paddocly-footer">
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-5">
+                    <a href="/" class="footer-brand">
+                        PADDOCLY<span>.</span>
+                    </a>
+
+                    <p class="footer-description">
+                        Your ultimate Formula 1 information hub.
+                        Discover the world of racing, drivers,
+                        teams, and circuits in one place.
+                    </p>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <h4>EXPLORE</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="#drivers">Drivers</a></li>
+                        <li><a href="#teams">Teams</a></li>
+                        <li><a href="#races">Races</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                    <h4>INFORMATION</h4>
+                    <ul>
+                        <li><a href="#news">Latest News</a></li>
+                        <li><a href="#quiz">F1 Quiz</a></li>
+                        <li><a href="#">About Paddocly</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 PADDOCLY. ALL RIGHTS RESERVED.</p>
+                <span>BUILT FOR FORMULA 1 FANS.</span>
+            </div>
+
+        </div>
+    </footer>
+
+ {% endblock %}

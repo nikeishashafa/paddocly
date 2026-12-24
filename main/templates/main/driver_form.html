@@ -1,0 +1,28 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Driver Form | Paddocly{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+    <h1 class="mb-4">{{ title|upper }}</h1>
+
+    <div class="card bg-dark text-white p-4">
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-danger">
+                SAVE DRIVER
+            </button>
+
+            <a href="{% url 'driver_list' %}" class="btn btn-outline-light">
+                CANCEL
+            </a>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

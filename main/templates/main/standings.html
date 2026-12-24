@@ -1,0 +1,283 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Standings | Paddocly{% endblock %}
+
+{% block content %}
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg paddocly-navbar">
+        <div class="container">
+            <a class="navbar-brand brand-logo" href="/">
+    <img src="{% static 'main/images/logo-paddocly.png' %}"
+         alt="Paddocly Logo"
+         class="paddocly-logo">
+</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'drivers' %}">DRIVERS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'teams' %}">TEAMS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'races' %}">RACES</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'standings' %}">STANDINGS</a></li>
+                    {% if user.is_authenticated %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'dashboard' %}">DASHBOARD</a>
+    </li>
+
+    <li class="nav-item ms-lg-2">
+        <a href="{% url 'logout' %}" class="btn-register">LOG OUT</a>
+    </li>
+{% else %}
+    <li class="nav-item ms-lg-3">
+        <a href="{% url 'login' %}" class="btn-register">SIGN IN</a>
+    </li>
+{% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <span>THE CHAMPIONSHIP</span>
+            <h1>F1 <span>STANDINGS</span></h1>
+            <p>Follow the championship battle throughout the season.</p>
+        </div>
+    </section>
+
+    <!-- STANDINGS CONTENT -->
+    <section class="container py-5">
+
+        <!-- DRIVER STANDINGS -->
+        <div class="section-heading">
+            <span>2026 SEASON</span>
+            <h2>DRIVER <span>CHAMPIONSHIP</span></h2>
+        </div>
+
+        
+<div class="standings-table-wrapper">
+    <table class="standings-table">
+        <thead>
+            <tr>
+                <th>POS</th>
+                <th>DRIVER</th>
+                <th>TEAM</th>
+                <th>POINTS</th>
+            </tr>
+        </thead>
+
+        
+<tbody>
+    <tr>
+        <td>01</td>
+        <td>Kimi Antonelli</td>
+        <td>Mercedes</td>
+        <td>442</td>
+    </tr>
+    <tr>
+        <td>02</td>
+        <td>Max Verstappen</td>
+        <td>Red Bull</td>
+        <td>341</td>
+    </tr>
+    <tr>
+        <td>03</td>
+        <td>George Russell</td>
+        <td>Mercedes</td>
+        <td>294</td>
+    </tr>
+    <tr>
+        <td>04</td>
+        <td>Lando Norris</td>
+        <td>McLaren</td>
+        <td>284</td>
+    </tr>
+    <tr>
+        <td>05</td>
+        <td>Lewis Hamilton</td>
+        <td>Ferrari</td>
+        <td>283</td>
+    </tr>
+
+<tr>
+    <td>06</td>
+    <td>Charles Leclerc</td>
+    <td>Ferrari</td>
+    <td>262</td>
+</tr>
+<tr>
+    <td>07</td>
+    <td>Oscar Piastri</td>
+    <td>McLaren</td>
+    <td>200</td>
+</tr>
+<tr>
+    <td>08</td>
+    <td>Isack Hadjar</td>
+    <td>Red Bull</td>
+    <td>130</td>
+</tr>
+<tr>
+    <td>09</td>
+    <td>Liam Lawson</td>
+    <td>Racing Bulls</td>
+    <td>91</td>
+</tr>
+<tr>
+    <td>10</td>
+    <td>Pierre Gasly</td>
+    <td>Alpine</td>
+    <td>54</td>
+</tr>
+
+<tr>
+    <td>11</td>
+    <td>Arvid Lindblad</td>
+    <td>Racing Bulls</td>
+    <td>38</td>
+</tr>
+<tr>
+    <td>12</td>
+    <td>Franco Colapinto</td>
+    <td>Alpine</td>
+    <td>35</td>
+</tr>
+<tr>
+    <td>13</td>
+    <td>Oliver Bearman</td>
+    <td>Haas</td>
+    <td>24</td>
+</tr>
+<tr>
+    <td>14</td>
+    <td>Gabriel Bortoleto</td>
+    <td>Audi</td>
+    <td>15</td>
+</tr>
+<tr>
+    <td>15</td>
+    <td>Nico Hülkenberg</td>
+    <td>Audi</td>
+    <td>14</td>
+</tr>
+
+<tr>
+    <td>16</td>
+    <td>Carlos Sainz</td>
+    <td>Williams</td>
+    <td>11</td>
+</tr>
+<tr>
+    <td>17</td>
+    <td>Esteban Ocon</td>
+    <td>Haas</td>
+    <td>7</td>
+</tr>
+<tr>
+    <td>18</td>
+    <td>Fernando Alonso</td>
+    <td>Aston Martin</td>
+    <td>7</td>
+</tr>
+<tr>
+    <td>19</td>
+    <td>Alexander Albon</td>
+    <td>Williams</td>
+    <td>5</td>
+</tr>
+<tr>
+    <td>20</td>
+    <td>Yuki Tsunoda</td>
+    <td>Red Bull</td>
+    <td>1</td>
+</tr>
+
+<tr>
+    <td>21</td>
+    <td>Ryo Hirakawa</td>
+    <td>Racing Bulls</td>
+    <td>1</td>
+</tr>
+<tr>
+    <td>22</td>
+    <td>Lance Stroll</td>
+    <td>Aston Martin</td>
+    <td>0</td>
+</tr>
+<tr>
+    <td>23</td>
+    <td>Valtteri Bottas</td>
+    <td>Cadillac</td>
+    <td>0</td>
+</tr>
+<tr>
+    <td>24</td>
+    <td>Sergio Pérez</td>
+    <td>Cadillac</td>
+    <td>0</td>
+</tr>
+<tr>
+    <td>25</td>
+    <td>Rafael Câmara</td>
+    <td>Haas</td>
+    <td>0</td>
+</tr>
+
+</tbody>
+
+    </table>
+</div>
+
+<!-- CONSTRUCTOR STANDINGS -->
+<div class="section-heading mt-5">
+    <span>2026 SEASON</span>
+    <h2>CONSTRUCTOR <span>CHAMPIONSHIP</span></h2>
+</div>
+
+
+<div class="standings-table-wrapper">
+    <table class="standings-table">
+        <thead>
+            <tr>
+                <th>POS</th>
+                <th>TEAM</th>
+                <th>ENGINE</th>
+                <th>POINTS</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr><td>01</td><td>Mercedes</td><td>Mercedes</td><td>736</td></tr>
+<tr><td>02</td><td>Ferrari</td><td>Ferrari</td><td>545</td></tr>
+<tr><td>03</td><td>Red Bull Racing</td><td>Red Bull Ford</td><td>485</td></tr>
+         <tr><td>04</td><td>McLaren</td><td>Mercedes</td><td>484</td></tr>
+<tr><td>05</td><td>Racing Bulls</td><td>Red Bull Ford</td><td>116</td></tr>
+<tr><td>06</td><td>Alpine</td><td>Mercedes</td><td>89</td></tr>
+<tr><td>07</td><td>Haas</td><td>Ferrari</td><td>32</td></tr>   
+<tr><td>08</td><td>Audi</td><td>Audi</td><td>29</td></tr>
+<tr><td>09</td><td>Williams</td><td>Mercedes</td><td>16</td></tr>
+<tr><td>10</td><td>Aston Martin</td><td>Honda</td><td>7</td></tr>
+<tr><td>11</td><td>Cadillac</td><td>Ferrari</td><td>0</td></tr>
+        </tbody>
+    </table>
+</div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="paddocly-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 PADDOCLY. ALL RIGHTS RESERVED.</p>
+            </div>
+        </div>
+    </footer>
+
+{% endblock %}
