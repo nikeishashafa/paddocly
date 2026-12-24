@@ -1,3 +1,4 @@
+
 {% extends 'main/base.html' %}
 {% load static %}
 
@@ -5,96 +6,46 @@
 
 {% block content %}
 
-    <section class="page-header dashboard-header">
-        <p>PADDOCLY MEMBER AREA</p>
-        <h1>MY <span>PROFILE</span></h1>
-        <p>Manage your Paddocly account information.</p>
-    </section>
+<section class="page-header dashboard-header">
+    <p>PADDOCLY MEMBER AREA</p>
+    <h1>MY <span>PROFILE</span></h1>
+    <p>Manage your Paddocly account information.</p>
+</section>
 
-    <section class="container py-5 dashboard-content">
+<section class="container py-5 dashboard-content">
+    <div class="profile-card">
+        <div class="profile-card-content">
+            <p>MEMBER INFORMATION</p>
 
-        <div class="profile-card">
-            <div class="profile-card-content">
-                <p>MEMBER INFORMATION</p>
+            <h2>{{ request.user.username }}</h2>
 
-                <h2>{{ request.user.username }}</h2>
+            <div class="profile-detail">
+                <span>USERNAME</span>
+                <strong>{{ request.user.username }}</strong>
+            </div>
 
-                <div class="profile-detail">
-                    <span>USERNAME</span>
-                    <strong>{{ request.user.username }}</strong>
-                </div>
+            <div class="profile-detail">
+                <span>EMAIL ADDRESS</span>
+                <strong>{{ request.user.email|default:"Not provided" }}</strong>
+            </div>
 
-                <div class="profile-detail">
-                    <span>EMAIL ADDRESS</span>
-                    <strong>{{ request.user.email|default:"Not provided" }}</strong>
-                </div>
+            <div class="profile-detail">
+                <span>MEMBER SINCE</span>
+                <strong>{{ request.user.date_joined|date:"d F Y" }}</strong>
+            </div>
 
-                <div class="profile-detail">
-                    <span>MEMBER SINCE</span>
-                    <strong>{{ request.user.date_joined|date:"d F Y" }}</strong>
-                </div>
+            <div class="profile-detail">
+                <span>ACCOUNT STATUS</span>
+                <strong>ACTIVE MEMBER</strong>
+            </div>
 
-                <div class="profile-detail">
-                    <span>ACCOUNT STATUS</span>
-                    <strong>ACTIVE MEMBER</strong>
-                </div>
-
-                <div class="text-center mt-4">
-                    <a href="{% url 'dashboard' %}" class="btn-quiz">
-                        BACK TO DASHBOARD
-                    </a>
-                </div>
+            <div class="text-center mt-4">
+                <a href="{% url 'dashboard' %}" class="btn-quiz">
+                    BACK TO DASHBOARD
+                </a>
             </div>
         </div>
-
-    </section>
-
-</body>
-</html>
-
-
-    <section class="page-header dashboard-header">
-        <p>PADDOCLY MEMBER AREA</p>
-        <h1>MY <span>PROFILE</span></h1>
-        <p>Manage your Paddocly account information.</p>
-    </section>
-
-    <section class="container py-5 dashboard-content">
-
-        <div class="profile-card">
-            <div class="profile-card-content">
-                <p>MEMBER INFORMATION</p>
-
-                <h2>{{ request.user.username }}</h2>
-
-                <div class="profile-detail">
-                    <span>USERNAME</span>
-                    <strong>{{ request.user.username }}</strong>
-                </div>
-
-                <div class="profile-detail">
-                    <span>EMAIL ADDRESS</span>
-                    <strong>{{ request.user.email|default:"Not provided" }}</strong>
-                </div>
-
-                <div class="profile-detail">
-                    <span>MEMBER SINCE</span>
-                    <strong>{{ request.user.date_joined|date:"d F Y" }}</strong>
-                </div>
-
-                <div class="profile-detail">
-                    <span>ACCOUNT STATUS</span>
-                    <strong>ACTIVE MEMBER</strong>
-                </div>
-
-                <div class="text-center mt-4">
-                    <a href="{% url 'dashboard' %}" class="btn-quiz">
-                        BACK TO DASHBOARD
-                    </a>
-                </div>
-            </div>
-        </div>
-
-    </section>
+    </div>
+</section>
 
 {% endblock %}
